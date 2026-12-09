@@ -229,6 +229,11 @@ extern __stdargs struct servent *getservbyname(const char *name, const char *pro
 extern __stdargs struct servent *getservbyport(int port, const char *proto);
 extern __stdargs const char *hstrerror(int err);
 
+extern __stdargs int getaddrinfo(const char *hostname, const char *servname, const struct addrinfo *hints, struct addrinfo **res);
+extern __stdargs void freeaddrinfo(struct addrinfo *ai);
+extern __stdargs const char *gai_strerror(int ecode);
+extern __stdargs int getnameinfo(const struct sockaddr *sa, socklen_t salen, char *host, socklen_t hostlen, char *serv, socklen_t servlen, int flags);
+
 #endif /* __NO_NET_API */
  
  
