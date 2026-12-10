@@ -164,6 +164,9 @@ struct in_addr {
 
 #define	IN_LOOPBACKNET		127			/* official! */
 
+#define	INET_ADDRSTRLEN		16
+#define	INET6_ADDRSTRLEN	46
+
 /*
  * Socket address, internet style.
  */
