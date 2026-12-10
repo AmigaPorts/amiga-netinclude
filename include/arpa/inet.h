@@ -77,6 +77,8 @@ extern __stdargs struct in_addr inet_makeaddr(in_addr_t net, in_addr_t lna);
 extern __stdargs in_addr_t inet_netof(struct in_addr in);
 extern __stdargs in_addr_t inet_network(const char *cp);
 extern __stdargs char *inet_ntoa(struct in_addr in);
+extern __stdargs int inet_pton(int af, const char *src, void *dst);
+extern __stdargs const char *inet_ntop(int af, const void *src, char *dst, socklen_t size);
 
 #endif /* __NO_NET_API */
 
