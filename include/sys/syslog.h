@@ -174,12 +174,17 @@ CODE facilitynames[] = {
 
 __BEGIN_DECLS
 
-
+/* <proto/bsdsocket.h> defines syslog() and vsyslog() as macros, whichever
+   header comes first: vsyslog's name is in parentheses, so that the
+   function-like macro doesn't expand in it, and syslog, an object-like
+   macro there, is left to that header. */
 void	closelog (void);
 void	openlog (const char *, int, int);
 int	setlogmask (int);
+#ifndef syslog
 void	syslog (int, const char *, ...);
-void	vsyslog (int, const char *, va_list ap);
+#endif
+void	(vsyslog) (int, const char *, va_list ap);
 
 __END_DECLS
  
