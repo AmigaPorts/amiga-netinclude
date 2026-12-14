@@ -2,7 +2,7 @@
  * :ts=8
  *
  * 'Roadshow' -- Amiga TCP/IP stack
- * Copyright © 2001-2016 by Olaf Barthel.
+ * Copyright Â© 2001-2016 by Olaf Barthel.
  * All Rights Reserved.
  *
  * Generic prototype and direct ROM interface definitions

@@ -4,7 +4,7 @@
 /*
  *      TAG values for SocketBaseTagList()
  *
- *      Copyright © 1994 AmiTCP/IP Group,
+ *      Copyright Â© 1994 AmiTCP/IP Group,
  *                       Network Solutions Development, Inc.
  *                       All rights reserved.
  */
