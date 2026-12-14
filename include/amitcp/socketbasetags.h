@@ -14,26 +14,32 @@
 #endif
 
 /*
- * utility/tagitem.h specifies that bits 16-30 in tags are reserved. So we 
+ * utility/tagitem.h specifies that bits 16-30 in tags are reserved. So we
  * don't use them for maximum compatability.
+ *
+ * <libraries/bsdsocket.h> defines the same macros: the definitions are
+ * token for token the same as there, so the two headers can be included
+ * together, in either order.
  */
 
 /*
  * Argument passing convention (bit 15)
  */
-#define SBTF_REF 0x8000		/* 0x0000 == VAL */
+#define SBTF_VAL 0x0000
+#define SBTF_REF 0x8000
 
 /*
  * Code (bits 1-14)
  */
 #define SBTB_CODE 1
 #define SBTS_CODE 0x3FFF
-#define SBTM_CODE(tag) (((UWORD)(tag) >> SBTB_CODE) & SBTS_CODE)
+#define SBTM_CODE(td) (((td) >> SBTB_CODE) & SBTS_CODE)
 
-/* 
+/*
  * Direction (bit 0)
  */
-#define SBTF_SET  0x1		/* 0 == GET */
+#define SBTF_GET 0
+#define SBTF_SET 1
 
 /*
  * Macros to set things up
@@ -41,13 +47,13 @@
  * conventions.
  */
 #define SBTM_GETREF(code) \
-  (TAG_USER | SBTF_REF | (((code) & SBTS_CODE) << SBTB_CODE))
+	(TAG_USER | SBTF_REF | (((code) & SBTS_CODE) << SBTB_CODE) | SBTF_GET)
 #define SBTM_GETVAL(code) \
-  (TAG_USER | (((code) & SBTS_CODE) << SBTB_CODE))
+	(TAG_USER | SBTF_VAL | (((code) & SBTS_CODE) << SBTB_CODE) | SBTF_GET)
 #define SBTM_SETREF(code) \
-  (TAG_USER | SBTF_REF | (((code) & SBTS_CODE) << SBTB_CODE) | SBTF_SET)
+	(TAG_USER | SBTF_REF | (((code) & SBTS_CODE) << SBTB_CODE) | SBTF_SET)
 #define SBTM_SETVAL(code) \
-  (TAG_USER | (((code) & SBTS_CODE) << SBTB_CODE) | SBTF_SET)
+	(TAG_USER | SBTF_VAL | (((code) & SBTS_CODE) << SBTB_CODE) | SBTF_SET)
 
 /*
  * Tag code definitions. These codes are used with one of the above macros.

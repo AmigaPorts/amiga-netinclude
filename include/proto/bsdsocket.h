@@ -70,6 +70,10 @@ extern struct Library * SocketBase;
   #include <clib/bsdsocket_protos.h>
  #endif /* CLIB_BSDSOCKET_PROTOS_H */
  #if defined(__GNUC__)
+  /* Before the inline macros, as the headers above, so that they don't
+     expand in its declarations of gethostid() and gethostname() when it
+     is included after this header. */
+  #include <unistd.h>
   #ifndef __PPC__
    #include <inline/bsdsocket.h>
   #else
